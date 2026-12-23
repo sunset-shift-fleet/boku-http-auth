@@ -54,8 +54,7 @@ public abstract class CanonicalHttpMessage {
      * @return the same StringBuilder that was passed in as the `out` parameter (for method chaining)
      */
     public StringBuilder toString(StringBuilder out) {
-        if (this instanceof CanonicalHttpRequest) {
-            CanonicalHttpRequest httpRequest = (CanonicalHttpRequest)this;
+        if (this instanceof CanonicalHttpRequest httpRequest) {
             out.append(httpRequest.getMethod());
             out.append(' ');
             out.append(httpRequest.getPath());

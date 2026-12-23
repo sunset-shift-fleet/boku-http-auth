@@ -168,8 +168,8 @@ public class Client {
         // Construct HttpClient request
         HttpUriRequest httpRequest = createHttpClientRequest(method, uri);
         if (requestEntity != null) {
-            if (httpRequest instanceof HttpEntityEnclosingRequest) {
-                ((HttpEntityEnclosingRequest)httpRequest).setEntity(new ByteArrayEntity(requestEntity));
+            if (httpRequest instanceof HttpEntityEnclosingRequest request) {
+                request.setEntity(new ByteArrayEntity(requestEntity));
             } else {
                 throw new IllegalStateException("Cannot supply HTTP request entity for method " + method + " req " + httpRequest.getClass());
             }
@@ -368,8 +368,8 @@ public class Client {
         for (Header header : httpRequest.getAllHeaders()) {
             http.headers.add(new HTTPMessage.Header(header.getName(), header.getValue()));
         }
-        if (httpRequest instanceof HttpEntityEnclosingRequest) {
-            HttpEntity entity = ((HttpEntityEnclosingRequest)httpRequest).getEntity();
+        if (httpRequest instanceof HttpEntityEnclosingRequest request) {
+            HttpEntity entity = request.getEntity();
             if (entity != null) {
                 try {
                     http.entity = EntityUtils.toByteArray(entity);

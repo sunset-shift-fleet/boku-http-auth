@@ -1,6 +1,7 @@
 package com.boku.auth.http.client.exception;
 
 import java.io.IOException;
+import java.io.Serial;
 
 import com.boku.auth.http.client.BokuAPIClient;
 import com.boku.auth.http.client.BokuAPIClientResponse;
@@ -10,6 +11,7 @@ import com.boku.auth.http.client.BokuAPIClientResponse;
  */
 public class BokuAPIClientException extends IOException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final BokuAPIClientResponse response;

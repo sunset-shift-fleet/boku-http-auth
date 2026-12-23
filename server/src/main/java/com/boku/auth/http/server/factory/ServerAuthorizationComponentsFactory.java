@@ -205,8 +205,8 @@ public class ServerAuthorizationComponentsFactory {
             if (o == null) {
                 throw new IllegalStateException(factoryMethod + " returned null");
             }
-            if (o instanceof KeyProvider) {
-                keyProvider = (KeyProvider)o;
+            if (o instanceof KeyProvider provider) {
+                keyProvider = provider;
             } else {
                 throw new IllegalStateException(o.getClass().getCanonicalName() + " returned by " + factoryMethod + " is not a KeyProvider");
             }
