@@ -39,8 +39,8 @@ public class ApacheHttpClientCanonicalHttpMessageFactory {
      */
     public CanonicalHttpRequest createRequest(List<String> signedHeaders, HttpUriRequest request) {
         HttpEntity httpEntity = null;
-        if (request instanceof HttpEntityEnclosingRequest enclosingRequest) {
-            httpEntity = enclosingRequest.getEntity();
+        if (request instanceof HttpEntityEnclosingRequest) {
+            httpEntity = ((HttpEntityEnclosingRequest)request).getEntity();
         }
         if (httpEntity == null) {
             return createRequest(signedHeaders, request, null);
